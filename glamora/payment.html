@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment - Glamora</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: #fff0f5;
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+    .payment-container {
+      max-width: 500px;
+      margin: auto;
+      background: #fce4ec;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .payment-container h2 {
+      text-align: center;
+      color: #c2185b;
+      margin-bottom: 1.5rem;
+    }
+    .payment-container input[type="text"],
+    .payment-container input[type="number"] {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .payment-container .payment-method {
+      margin: 1rem 0;
+    }
+    .payment-method label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      font-weight: bold;
+      color: #880e4f;
+    }
+    .payment-method input[type="radio"] {
+      margin-right: 0.8rem;
+      transform: scale(1.2);
+    }
+    #upiField {
+      display: none;
+    }
+    .button-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .button-group button {
+      flex: 1;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .confirm-btn {
+      background-color: #d81b60;
+      color: white;
+    }
+    .cancel-btn {
+      background-color: #f06292;
+      color: white;
+    }
+    .total-amount {
+      font-weight: bold;
+      color: #4a004f;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <h2>Complete Your Purchase</h2>
+    <div class="total-amount" id="totalAmount">Total: ₹0</div>
+
+    <input type="text" placeholder="Full Name" id="fullName" required>
+    <input type="text" placeholder="Full Address" id="address" required>
+    <input type="text" placeholder="Postal Code" id="postal" required>
+
+    <div class="payment-method">
+      <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+      <label><input type="radio" name="payment" value="gpay"> Google Pay (UPI)</label>
+    </div>
+
+    <input type="text" id="upiField" placeholder="Enter UPI Transaction ID">
+
+    <div class="button-group">
+      <button class="cancel-btn" onclick="cancelPayment()">Cancel Payment</button>
+      <button class="confirm-btn" onclick="confirmPayment()">Confirm Payment</button>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const total = urlParams.get('total') || 0;
+    document.getElementById('totalAmount').textContent = `Total: ₹${total}`;
+
+    const upiField = document.getElementById('upiField');
+    const paymentRadios = document.getElementsByName('payment');
+
+    paymentRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        upiField.style.display = (radio.value === 'gpay' && radio.checked) ? 'block' : 'none';
+      });
+    });
+
+    function cancelPayment() {
+      window.location.href = 'cart.html';
+    }
+
+    async function confirmPayment() {
+      const name = document.getElementById('fullName').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const postal = document.getElementById('postal').value.trim();
+      const selectedPayment = document.querySelector('input[name="payment"]:checked').value;
+      const upi = document.getElementById('upiField').value.trim();
+
+      if (!name || !address || !postal) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      if (selectedPayment === 'gpay' && !upi) {
+        alert("Please enter a valid UPI Transaction ID.");
+        return;
+      }
+
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) {
+        alert("Cart is empty!");
+        return;
+      }
+
+      const email = localStorage.getItem("contactEmail") || "test@example.com";
+
+      const order = {
+        name,
+        email,
+        address: `${address}, ${postal}`,
+        items: cart,
+        total,
+        paymentMode: selectedPayment === 'cod' ? 'Cash on Delivery' : `Prepaid via UPI (Txn: ${upi})`
+      };
+
+      try {
+        const res = await fetch("/place-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(order)
+        });
+
+        const result = await res.json();
+        if (res.ok) {
+          alert("✅ Order confirmed! Confirmation email sent.");
+          localStorage.removeItem("cart");
+          window.location.href = "index.html";
+        } else {
+          alert("❌ Failed to place order. Try again.");
+          console.error(result);
+        }
+      } catch (err) {
+        alert("Server error. Please try later.");
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Glamora</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-container {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .cart-header h2 {
+      color: #c2185b;
+      margin: 0;
+    }
+    .back-x {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: #c2185b;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #ffe3ed;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .cart-item img {
+      height: 60px;
+      width: 60px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .cart-details {
+      flex: 1;
+      margin-left: 1rem;
+    }
+    .cart-item h4 {
+      margin: 0 0 0.5rem;
+      color: #880e4f;
+    }
+    .cart-price {
+      font-weight: bold;
+      color: #3e1e2c;
+    }
+    .quantity-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .quantity-box input {
+      width: 40px;
+      text-align: center;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    .remove-btn {
+      background-color: transparent;
+      border: none;
+      color: #c2185b;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .cart-total {
+      text-align: right;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-top: 1rem;
+      color: #c2185b;
+    }
+    .buy-now-btn {
+      margin-top: 1rem;
+      float: right;
+      background-color: #d81b60;
+      color: white;
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .remove-all-btn {
+      margin-top: 1rem;
+      margin-right: 1rem;
+      float: right;
+      background-color: #f06292;
+      color: white;
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Cart</h1>
+  </header>
+  <nav>
+    <div class="nav-section">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">My Orders</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="nav-section">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="cart-container">
+    <div class="cart-header">
+      <h2>Items in Your Cart</h2>
+      <button class="back-x" onclick="history.back()">&#10006;</button>
+    </div>
+
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: ₹0</div>
+    <button class="buy-now-btn" onclick="buyNow()">Buy Now</button>
+    <button class="remove-all-btn" onclick="clearCart()">Remove All</button>
+    </div>
+
+  <script>
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const container = document.getElementById("cartItems");
+      const totalBox = document.getElementById("cartTotal");
+      container.innerHTML = '';
+      let total = 0;
+
+      const productImages = {
+        "Lipstick": "/images/lipstick.jpg",
+        "Moisturizer": "images/moisturizer.jpg",
+        "Eyeliner": "images/eyeliner.jpg",
+        "Blush": "images/blush.jpg",
+        "Compact Powder": "images/compact-powder.jpg",
+        "BB Cream": "images/bb-cream.jpg",
+        "Makeup Remover": "images/makeup-remover.jpg",
+        "Shampoo": "images/shampoo.jpg",
+        "Conditioner": "images/conditioner.jpg",
+        "Face Wash": "images/face-wash.jpg",
+        "Eyeshadow Pallete": "images/eyeshadow-pallete.jpg",
+        "Perfume": "images/perfume.jpg",
+        "Foundation": "images/foundation.jpg",
+        "Mascara": "images/mascara.jpg",
+        "Hair Spray": "images/hair-spray.jpg",
+        "Serum": "images/serum.jpg",
+        "Lip Balm": "images/lip-balm.jpg",
+        "Toner": "images/toner.jpg",
+        "Kohl": "images/kohl.jpg",
+        "Body Lotion": "images/body-lotion.jpg"
+      };
+
+      const bundleImages = {
+        "Glow Kit": "images/bundleproduct1.jpg",
+        "Lip Care Bundle": "images/bundleproduct2.jpg",
+        "Eye Essentials": "images/bundleproduct3.jpg"
+      };
+
+      cart.forEach((item, index) => {
+        const price = item.price || 0;
+        const quantity = item.quantity || 1;
+        total += price * quantity;
+
+        let imagePath = "";
+
+        if (item.type === "bundle") {
+          imagePath = bundleImages[item.name] || "images/default-bundle.jpg";
+        } else {
+          imagePath = productImages[item.name] || "images/default.jpg";
+        }
+
+        const itemHTML = `
+          <div class="cart-item">
+            <img src="${imagePath}" alt="${item.name}">
+            <div class="cart-details">
+              <h4>${item.name}</h4>
+              <div class="quantity-box">
+                <label>Qty:</label>
+                <input type="number" min="1" value="${quantity}" onchange="updateQuantity(${index}, this.value)" />
+              </div>
+              <p class="cart-price">₹${price * quantity}</p>
+              <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+            </div>
+          </div>
+        `;
+        container.innerHTML += itemHTML;
+      });
+
+      totalBox.innerText = `Total: ₹${total}`;
+    }
+
+    function updateQuantity(index, qty) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart[index].quantity = parseInt(qty);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function removeItem(index) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function buyNow() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let total = 0;
+
+      cart.forEach(item => {
+        const price = item.price || 0;
+        const quantity = item.quantity || 1;
+        total += price * quantity;
+      });
+
+      if (total === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+
+      window.location.href = `payment.html?total=${total}`;
+    }
+
+    function clearCart() {
+      if (confirm("Are you sure you want to remove all items from the cart?")) {
+        localStorage.removeItem("cart");
+        loadCart();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadCart);
+  </script>
+</body>
+</html>

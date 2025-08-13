@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GLAMORA</title>
+
+<link rel="icon" 
+      href="https://cdn-icons-png.flaticon.com/128/14827/14827411.png"
+      type="image/png" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>GLAMORA</h1>
+    <p>Elegance. Confidence. You.</p>
+  </header>
+
+<nav>
+  <span class="nav-toggle" onclick="document.querySelectorAll('.nav-section').forEach(s => s.classList.toggle('show'))">&#9776;</span>
+
+  <div class="nav-section">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="orders.html">My Orders</a>
+    <a href="cart.html">Cart</a>
+  </div>
+
+  <div class="nav-section">
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+</nav>
+
+
+ <a href="cart.html">
+  <div class="cart-icon" id="cartCount">🛒 0</div>
+</a>
+
+<div class="banner">
+ <button class="buy-now-btn" onclick="scrollToTrending()">BUY NOW</button>
+</div>
+
+
+  <div class="container">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search products..."/>
+      <button class="filter-toggle" onclick="document.getElementById('filterModal').style.display='flex'">Filters</button>
+    </div>
+
+          <div class="products-section">
+        <div class="products-title">Trending Now</div>
+        <div class="products" id="trending">
+
+          <div class="product" onclick="window.location.href='product.html?product=Lipstick'">
+            <img src="/images/lipstick.jpg" alt="Lipstick">
+            <h4>Lipstick</h4>
+            <div class="tags">Top Rated</div>
+            <div class="price">₹1019</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Moisturizer'">
+            <img src="images/moisturizer.jpg" alt="Moisturizer">
+            <h4>Moisturizer</h4>
+            <div class="tags">Hot Pick</div>
+            <div class="price">₹1289</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Eyeliner'">
+            <img src="images/eyeliner.jpg" alt="Eyeliner">
+            <h4>Eyeliner</h4>
+            <div class="tags">Top Rated</div>
+            <div class="price">₹1019</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Blush'">
+            <img src="images/blush.jpg" alt="Blush">
+            <h4>Blush</h4>
+            <div class="tags">Hot Pick</div>
+            <div class="price">₹749</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Compact%20Powder'">
+            <img src="/images/compact-powder.jpg" alt="Compact Powder">
+            <h4>Compact Powder</h4>
+            <div class="tags">Top Rated</div>
+            <div class="price">₹1559</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=BB%20Cream'">
+            <img src="/images/BB-Cream.jpg" alt="BB Cream">
+            <h4>BB Cream</h4>
+            <div class="tags">Hot Pick</div>
+            <div class="price">₹1019</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Makeup%20Remover'">
+            <img src="images/makeup-remover.jpg" alt="Makeup Remover">
+            <h4>Makeup Remover</h4>
+            <div class="tags">Top Rated</div>
+            <div class="price">₹1559</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Shampoo'">
+            <img src="images/shampoo.jpg" alt="Shampoo">
+            <h4>Shampoo</h4>
+            <div class="tags">Hot Pick</div>
+            <div class="price">₹929</div>
+          </div>
+
+          <div class="product" onclick="window.location.href='product.html?product=Conditioner'">
+            <img src="images/conditioner.jpg" alt="Conditioner">
+            <h4>Conditioner</h4>
+            <div class="tags">Top Rated</div>
+            <div class="price">₹1289</div>
+          </div>
+
+        </div>
+      </div>
+
+
+    <div class="products-section">
+      <div class="products-title">Exclusive Bundle Offers</div>
+      <div class="bundle-row">
+        <div class="bundle-card">
+          <img src="/images/BundleProduct1.jpg" alt="Glow Kit"/>
+          <h4>Glow Kit</h4>
+          <p>Facewash + Serum + Toner</p>
+          <div class="price">₹2217</div>
+        </div>
+        <div class="bundle-card">
+          <img src="/images/BundleProduct2.jpg" alt="Lip Care"/>
+          <h4>Lip Care Bundle</h4>
+          <p>Lipstick + Lip Balm + Scrub</p>
+          <div class="price">₹2487</div>
+        </div>
+        <div class="bundle-card">
+          <img src="/images/BundleProduct3.jpg" alt="Eye Essentials"/>
+          <h4>Eye Essentials</h4>
+          <p>Kajal + Eyeliner + Mascara</p>
+          <div class="price">₹2397</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="products-section">
+  <div class="products-title">Trending Now</div>
+  <div class="products" id="trending">
+
+      <div class="product" onclick="window.location.href='product.html?product=Face%20Wash'">
+        <img src="/images/face-wash.jpg" alt="Face Wash">
+        <h4>Face Wash</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹1109</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Eyeshadow%20Pallete'">
+        <img src="/images/eyeshadow-pallete.jpg" alt="Eyeshadow Pallete">
+        <h4>Eyeshadow Pallete</h4>
+        <div class="tags">Hot Pick</div>
+        <div class="price">₹1829</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Perfume'">
+        <img src="images/perfume.jpg" alt="Perfume">
+        <h4>Perfume</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹929</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Foundation'">
+        <img src="images/foundation.jpg" alt="Foundation">
+        <h4>Foundation</h4>
+        <div class="tags">Hot Pick</div>
+        <div class="price">₹1199</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Mascara'">
+        <img src="images/mascara.jpg" alt="Mascara">
+        <h4>Mascara</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹929</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Spray'">
+        <img src="images/hair-spray.jpg" alt="Hair Spray">
+        <h4>Hair Spray</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹749</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Serum'">
+        <img src="images/serum.jpg" alt="Serum">
+        <h4>Serum</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹749</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Lip%20Balm'">
+        <img src="/images/lip-balm.jpg" alt="Lip Balm">
+        <h4>Lip Balm</h4>
+        <div class="tags">Hot Pick</div>
+        <div class="price">₹1019</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Toner'">
+        <img src="images/toner.jpg" alt="Toner">
+        <h4>Toner</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹749</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Kohl'">
+        <img src="images/Kohl.jpg" alt="Kohl">
+        <h4>Kohl</h4>
+        <div class="tags">Hot Pick</div>
+        <div class="price">₹659</div>
+      </div>
+
+      <div class="product" onclick="window.location.href='product.html?product=Body%20Lotion'">
+        <img src="/images/body-lotion.jpg" alt="Body Lotion">
+        <h4>Body Lotion</h4>
+        <div class="tags">Top Rated</div>
+        <div class="price">₹1289</div>
+      </div>
+
+    </div>
+  </div>
+
+
+    <!-- About Section -->
+    <div class="about-section" style="margin: 3rem auto; padding: 2rem; background-color: #fff0f5; border-radius: 12px; max-width: 1000px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h2 style="color: #c2185b; margin-bottom: 1rem;">About Glamora</h2>
+      <p style="font-size: 1.1rem; color: #444;">
+        At <strong>Glamora</strong>, we believe beauty is about feeling confident in your own skin. 
+        Our curated selection of cosmetics, skincare, and bundles are designed to bring out your natural glow. 
+        Whether it's a soft touch of color or a bold new look, our products empower you to express yourself effortlessly.
+      </p>
+
+      <p style="margin-top: 1rem; font-size: 1.05rem; color: #666;">
+        Crafted with care. Powered by passion. Trusted by thousands.
+      </p>
+      <br>
+      <p style="font-size: 1.1rem; color: #444;">
+        <strong>Team Members - </strong>👑Mohd Armaan Khan,K Saara Aastha,Sumaiya,Vaibhav Sahebrao Shingare.
+      </p>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section" style="margin: 3rem auto; padding: 2rem; background-color: #fce4ec; border-radius: 12px; max-width: 1000px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      <h2 style="color: #c2185b; text-align: center; margin-bottom: 1rem;">Send Us a Message</h2>
+
+    <!-- Form -->
+   
+    <form 
+      action="zapzapzap374@gmail.com" 
+      method="POST" 
+      enctype="text/plain" 
+      style="display: flex; flex-direction: column; gap: 1rem; align-items: center;"
+      id="contactForm"
+    >
+      <input name="name" type="text" placeholder="Your Name" required 
+        style="padding: 0.8rem; border-radius: 8px; border: 1px solid #ccc; width: 100%; max-width: 600px;">
+      
+      <input name="email" type="email" placeholder="Your Email" required 
+        style="padding: 0.8rem; border-radius: 8px; border: 1px solid #ccc; width: 100%; max-width: 600px;">
+      
+      <textarea name="message" placeholder="Your Message" required 
+        style="padding: 0.8rem; border-radius: 8px; border: 1px solid #ccc; resize: vertical; width: 100%; max-width: 600px; min-height: 120px;"></textarea>
+      
+      <!-- Button Row -->
+      <div style="display: flex; gap: 1rem; justify-content: center; width: 100%; max-width: 600px;">
+        <button type="submit" 
+          style="flex: 1; background-color: #c2185b; color: white; padding: 0.9rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+          Send Email
+        </button>
+        <button type="reset" 
+          style="flex: 1; background-color: #999; color: white; padding: 0.9rem; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+          Cancel
+        </button>
+      </div>
+    </form>
+
+    <div style="margin-top: 2rem; text-align: center; color: #555;">
+      <p><strong>Contact:</strong> +91 88827 92771</p>
+      <p><strong>Email:</strong> zapzapzap374@gmail.com</p>
+    </div>
+
+
+
+
+    <!-- Terms and Conditions Section -->
+    <div class="terms-section" style="margin: 3rem auto 2rem; padding: 2rem; background-color: #fff3f8; border-radius: 12px; max-width: 1000px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-size: 0.95rem; color: #555;">
+      <h3 style="color: #c2185b; text-align: center; margin-bottom: 1rem;">Terms & Conditions</h3>
+      <p>
+        By using the Glamora Shop website, you agree to our terms of service. All products listed are subject to availability. 
+        Prices and offers may change without prior notice. Customer data is protected under our privacy policy. 
+        Please review our return and shipping policies before placing an order.
+      </p>
+    </div>
+  </div>
+
+  
+  <script src="script.js"></script>
+ <!-- Filter Modal -->
+<div class="filter-modal" id="filterModal">
+  <div class="filter-box">
+    <button class="close-btn" onclick="document.getElementById('filterModal').style.display='none'">&times;</button>
+    <h3>Filters</h3>
+
+    <div style="margin-bottom: 1rem;">
+      <strong>By Tag:</strong><br>
+      <label><input type="checkbox" value="Top Rated" class="tag-filter"> Top Rated</label><br>
+      <label><input type="checkbox" value="Hot Pick" class="tag-filter"> Hot Pick</label>
+    </div>
+
+    <button onclick="clearAllFilters()" class="clear-btn" style="margin-top: 1rem; background-color: #c2185b; color: white; padding: 0.6rem 1rem; border: none; border-radius: 8px; cursor: pointer;">
+      Clear All Filters
+    </button>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Make bundle cards clickable
+    const cards = document.querySelectorAll('.bundle-card');
+    cards.forEach(card => {
+      const name = card.querySelector('h4')?.innerText;
+      if (name) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', () => {
+          window.location.href = `bundle.html?bundle=${encodeURIComponent(name)}`;
+        });
+      }
+    });
+
+    // Trigger filter when checkboxes change
+    document.querySelectorAll('.tag-filter').forEach(input => {
+      input.addEventListener('change', filterProducts);
+    });
+
+    // Trigger filter on search input
+    document.getElementById('searchInput').addEventListener('input', filterProducts);
+
+    // Initial filtering
+    filterProducts();
+  });
+
+  function clearAllFilters() {
+    document.querySelectorAll('.tag-filter').forEach(el => el.checked = false);
+    document.getElementById('searchInput').value = '';
+    filterProducts();
+  }
+
+  function filterProducts() {
+    const searchQuery = document.getElementById('searchInput').value.toLowerCase();
+    const selectedTags = Array.from(document.querySelectorAll('.tag-filter:checked')).map(cb => cb.value);
+
+    const productSections = document.querySelectorAll('.products');
+    productSections.forEach(section => {
+      const products = Array.from(section.querySelectorAll('.product'));
+
+      const filteredProducts = products.filter(product => {
+        const title = product.querySelector('h4')?.innerText.toLowerCase();
+        const tag = product.querySelector('.tags')?.innerText;
+        const matchesSearch = title.includes(searchQuery);
+        const matchesTag = selectedTags.length === 0 || selectedTags.includes(tag);
+        return matchesSearch && matchesTag;
+      });
+
+      // Show/hide products
+      products.forEach(product => product.style.display = 'none');
+      filteredProducts.forEach(product => product.style.display = 'block');
+    });
+  }
+</script>
+</body>
+</html>

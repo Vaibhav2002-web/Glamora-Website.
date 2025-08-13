@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - Glamora</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: #ffe3ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .auth-container h2 {
+      color: #c2185b;
+      margin-bottom: 1rem;
+    }
+
+    .auth-container input,
+    .auth-container select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .auth-container button {
+      width: 100%;
+      padding: 0.6rem;
+      background-color: #f06292;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .auth-container button:hover {
+      background-color: #c2185b;
+    }
+
+    .back-button {
+      background: none;
+      color: #c2185b;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .back-button:hover {
+      color: #880e4f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Register</h1>
+  </header>
+  <nav>
+    <div class="nav-section">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">My Orders</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="nav-section">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <h2>Create Your Account</h2>
+    <select id="role">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+    <input type="text" placeholder="Full Name" required />
+    <input type="email" placeholder="Email" required />
+    <input type="password" placeholder="Password" required />
+    <input type="password" placeholder="Confirm Password" required />
+    <button onclick="register()">Register</button>
+
+    <button class="back-button" onclick="history.back()">&larr; Go Back</button>
+  </div>
+
+  <script>
+    function register() {
+      const role = document.getElementById('role').value;
+      const name = document.querySelector('input[placeholder="Full Name"]').value.trim();
+      const email = document.querySelector('input[placeholder="Email"]').value.trim();
+      const password = document.querySelector('input[placeholder="Password"]').value;
+      const confirmPassword = document.querySelector('input[placeholder="Confirm Password"]').value;
+
+      if (!name || !email || !password || !confirmPassword) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+
+      // Check for duplicate email
+      const existingUser = users.find(user => user.email === email);
+      if (existingUser) {
+        alert("An account with this email already exists.");
+        return;
+      }
+
+      // Add new user
+      const newUser = { name, email, password, role };
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+
+      alert(`Registered successfully as ${role}!`);
+      window.location.href = "login.html"; // optional: redirect to login
+    }
+  </script>
+
+</body>
+</html>

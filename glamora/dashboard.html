@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Glamora</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff9fb;
+      margin: 0;
+    }
+    header {
+      background-color: #c2185b;
+      padding: 1rem;
+      color: white;
+      text-align: center;
+    }
+    nav {
+      background-color: #f8bbd0;
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #880e4f;
+      text-decoration: none;
+      margin: 0.5rem;
+      font-weight: bold;
+    }
+    .dashboard-container {
+      max-width: 1000px;
+      height: 440px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #ffe3ed;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    .dashboard-container h2 {
+      text-align: center;
+      color: #880e4f;
+      margin-bottom: 2rem;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background-color: #fce4ec;
+      padding: 1.2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .feature-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .feature-card h3 {
+      color: #ad1457;
+      margin-bottom: 0.8rem;
+    }
+    .logout-btn {
+      margin-top: 2rem;
+      display: block;
+      background-color: #d81b60;
+      color: white;
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to Your Dashboard</h1>
+  </header>
+
+  <nav>
+    <div class="nav-section">
+      <a href="index.html">Home</a>
+      <a href="orders.html">My Orders</a>
+      <a href="orders.html">My Orders</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="nav-section">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <h2>Your Glamora Dashboard</h2>
+
+    <div class="feature-grid">
+      <div class="feature-card" onclick="goToAddresses()">
+        <h3>Saved Addresses</h3>
+        <p>Quickly access and manage your delivery locations.</p>
+      </div>
+
+      <div class="feature-card" onclick="goToRecentlyViewed()">
+        <h3>Recently Viewed Products</h3>
+        <p>Pick up where you left off with products you checked earlier.</p>
+      </div>
+
+      <div class="feature-card" onclick="showTotalSpent()">
+        <h3>Total Money Spent (Lifetime)</h3>
+        <p id="totalSpentText">Track how much you've invested in your beauty journey.</p>
+      </div>
+    </div>
+
+    <button class="logout-btn" id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function logout() {
+      localStorage.removeItem("role");
+      localStorage.removeItem("loggedIn");
+      alert("Logged out successfully!");
+      window.location.href = "index.html";
+    }
+
+    if (!localStorage.getItem("loggedIn")) {
+      document.getElementById("logoutBtn").style.display = "none";
+    }
+
+    function goToAddresses() {
+      alert("This will redirect to address management page (coming soon).")
+    }
+
+    function goToRecentlyViewed() {
+      alert("This will show your recently viewed items (coming soon).")
+    }
+
+    function showTotalSpent() {
+      const orders = JSON.parse(localStorage.getItem("orders")) || [];
+      let total = 0;
+      orders.forEach(order => total += order.price * (order.quantity || 1));
+      document.getElementById("totalSpentText").innerText = `You've spent ₹${total} so far on Glamora.`;
+    }
+  </script>
+
+</body>
+</html>

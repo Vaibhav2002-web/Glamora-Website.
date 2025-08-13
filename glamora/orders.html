@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Orders - Femme Beauty</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #fff9fb;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: #c2185b;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #f8bbd0;
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #880e4f;
+      text-decoration: none;
+      margin: 0.5rem;
+      font-weight: bold;
+    }
+
+    .orders-container {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .orders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .orders-header h2 {
+      color: #c2185b;
+      margin: 0;
+    }
+
+    .back-x {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: #c2185b;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .search-orders {
+      margin-bottom: 1.5rem;
+    }
+
+    .search-orders input {
+      padding: 0.5rem 1rem;
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .order-card {
+      padding: 1rem;
+      background: #ffe3ed;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .order-card h4 {
+      color: #880e4f;
+      margin-bottom: 0.25rem;
+    }
+
+    .order-status {
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .status-delivered {
+      color: green;
+      font-weight: bold;
+    }
+
+    .status-pending {
+      color: orange;
+      font-weight: bold;
+    }
+
+    .no-orders {
+      color: #999;
+      text-align: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Orders</h1>
+  </header>
+
+  <nav>
+    <div class="nav-section">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">My Orders</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="nav-section">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="orders-container">
+    <div class="orders-header">
+      <h2>Your Past Orders</h2>
+      <button class="back-x" onclick="history.back()">&#10006;</button>
+    </div>
+
+    <div class="search-orders">
+      <input type="text" id="orderSearch" placeholder="Search orders..." />
+    </div>
+
+    <div class="order-list" id="orderList"></div>
+    <p class="no-orders" id="noOrdersMsg" style="display: none;">You haven’t placed any orders yet.</p>
+  </div>
+
+  <script>
+    const orderSearch = document.getElementById("orderSearch");
+    const orderList = document.getElementById("orderList");
+    const noOrdersMsg = document.getElementById("noOrdersMsg");
+
+    // Load orders from localStorage
+    function loadOrders() {
+      const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+      orderList.innerHTML = "";
+
+      if (orders.length === 0) {
+        noOrdersMsg.style.display = "block";
+        return;
+      }
+
+      noOrdersMsg.style.display = "none";
+
+      orders.forEach(order => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        card.innerHTML = `
+          <h4>${order.name}</h4>
+          <p class="order-status ${order.status === 'Delivered' ? 'status-delivered' : 'status-pending'}">
+            Status: ${order.status}
+          </p>
+        `;
+
+        orderList.appendChild(card);
+      });
+    }
+
+    // Search filter
+    orderSearch.addEventListener("input", () => {
+      const query = orderSearch.value.toLowerCase();
+      const cards = orderList.querySelectorAll(".order-card");
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(query) ? "block" : "none";
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", loadOrders);
+  </script>
+</body>
+</html>

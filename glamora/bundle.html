@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bundle Detail - Glamora</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: #fff9fb;
+      font-family: Arial, sans-serif;
+    }
+
+    header h1 {
+      text-align: center;
+      padding: 1rem;
+      color: #880e4f;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      background-color: #ffe3ed;
+      padding: 1rem;
+    }
+
+    nav .nav-section a {
+      margin: 0 1rem;
+      color: #880e4f;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .product-detail-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: #ffe3ed;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .product-image-box {
+      flex: 1;
+      min-width: 280px;
+      max-width: 400px;
+    }
+
+    .product-image-box img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .product-info-box {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .product-info-box h2 {
+      color: #c2185b;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .bundle-desc {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 1.5rem;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #880e4f;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .add-btn,
+    .buy-btn {
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background-color: #f06292;
+      color: white;
+    }
+
+    .buy-btn {
+      background-color: #d81b60;
+      color: white;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #880e4f;
+    }
+
+    .close-button:hover {
+      color: #c2185b;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Bundle Details</h1>
+  </header>
+
+  <nav>
+    <div class="nav-section">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">My Orders</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="nav-section">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="product-detail-layout">
+    <button class="close-button" onclick="history.back()">❌</button>
+
+    <div class="product-image-box">
+      <img id="bundleImage" src="" alt="Bundle Image">
+    </div>
+
+    <div class="product-info-box">
+      <h2 id="bundleName">Bundle Name</h2>
+      <p class="bundle-desc" id="bundleDesc">Loading description...</p>
+      <div class="price" id="bundlePrice">₹0</div>
+      <div class="btn-group">
+        <button class="add-btn" onclick="addBundleToCart()">Add to Cart</button>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+    <script>
+    const bundles = {
+        "Glow Kit": ["Facewash", "Serum", "Toner"],
+        "Lip Care Bundle": ["Lipstick", "Lip Balm", "Scrub"],
+        "Eye Essentials": ["Kajal", "Eyeliner", "Mascara"]
+    };
+
+    const bundleImages = {
+        "Glow Kit": "images/bundleproduct1.jpg",
+        "Lip Care Bundle": "images/bundleproduct2.jpg",
+        "Eye Essentials": "images/bundleproduct3.jpg"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const bundleName = params.get('bundle') || 'Glow Kit';
+    const products = bundles[bundleName] || [];
+
+    // Set image, name, description
+    document.getElementById("bundleName").innerText = bundleName;
+    document.getElementById("bundleImage").src = bundleImages[bundleName] || "images/default-bundle.jpg";
+    document.getElementById("bundleImage").alt = bundleName;
+    document.getElementById("bundleDesc").innerText = `${bundleName} includes ${products.join(', ')} — carefully selected to elevate your daily routine.`;
+
+    // Price logic
+    let total = 0;
+    products.forEach(p => total += p.length * 90 + 199);
+    document.getElementById("bundlePrice").innerText = `₹${total}`;
+
+    // Add to cart
+    function addBundleToCart() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const exists = cart.find(item => item.type === "bundle" && item.name === bundleName);
+
+        if (exists) {
+        alert(`${bundleName} is already in your cart.`);
+        return;
+        }
+
+        cart.push({ type: "bundle", name: bundleName, products, price: total });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(`${bundleName} added to cart!`);
+    }
+
+    // Buy now button logic
+    document.querySelector('.buy-btn').addEventListener('click', () => {
+        window.location.href = `payment.html?total=${total}`;
+    });
+    </script>
+
+
+</body>
+</html>

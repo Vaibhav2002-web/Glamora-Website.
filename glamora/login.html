@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Glamora</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: #ffe3ed;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .auth-container h2 {
+      color: #c2185b;
+      margin-bottom: 1rem;
+    }
+
+    .auth-container input,
+    .auth-container select {
+      width: 100%;
+      padding: 0.6rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .auth-container button {
+      width: 100%;
+      padding: 0.6rem;
+      background-color: #f06292;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    .auth-container button:hover {
+      background-color: #c2185b;
+    }
+
+    .back-button {
+      background: none;
+      color: #c2185b;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .back-button:hover {
+      color: #880e4f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Login</h1>
+  </header>
+  <nav>
+    <div class="nav-section">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="orders.html">My Orders</a>
+      <a href="cart.html">Cart</a>
+    </div>
+    <div class="nav-section">
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </div>
+  </nav>
+
+  <div class="auth-container">
+    <h2>Welcome Back</h2>
+    <select id="role">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+    <input type="email" placeholder="Email" required />
+    <input type="password" placeholder="Password" required />
+    <button onclick="login()">Login</button>
+
+    <button class="back-button" onclick="history.back()">&larr; Go Back</button>
+  </div>
+
+  <script>
+    function login() {
+      const role = document.getElementById('role').value;
+      const email = document.querySelector('input[placeholder="Email"]').value.trim();
+      const password = document.querySelector('input[placeholder="Password"]').value;
+
+      if (!email || !password) {
+        alert("Please enter both email and password.");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem('users')) || [];
+
+      const matchingUser = users.find(user => user.email === email && user.password === password && user.role === role);
+
+      if (matchingUser) {
+        alert(`Welcome back, ${matchingUser.name}! Logged in as ${matchingUser.role}.`);
+
+        // ✅ Save login session (optional)
+        localStorage.setItem('loggedInUser', JSON.stringify(matchingUser));
+
+        // ✅ Redirect (you can change this)
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid credentials or role. Please try again.");
+      }
+    }
+  </script>
+
+</body>
+</html>
